@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有机人名反应可视化</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20.5A1.5 1.5 0 0 0 5.9 23h12.2a1.5 1.5 0 0 0 1.4-2.5L14 9.5V2"/><path d="M8.5 2h7"/></svg>
+      </span>
+      <div>
+        <h1>有机人名反应可视化</h1>
+        <p>结构、电子流动与关键官能团</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="text-btn" id="homeBtn">
+        <i data-lucide="layout-grid"></i><span>反应库</span>
+      </button>
+      <button class="text-btn" id="quizBtn">
+        <i data-lucide="check-square"></i><span>自测练习</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="libraryView" class="view">
+      <div class="toolbar">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input id="searchInput" type="search" placeholder="搜索反应名称、类别或官能团">
+        </div>
+        <div class="chips" id="categoryChips" role="tablist" aria-label="反应分类"></div>
+      </div>
+      <div class="summary-strip">
+        <span id="reactionCount">正在载入反应库…</span>
+      </div>
+      <div class="reaction-grid" id="reactionGrid"></div>
+    </section>
+
+    <section id="quizView" class="view hidden">
+      <div class="quiz-head">
+        <div>
+          <h2>反应机理自测</h2>
+          <p id="quizProgress">第 1 / 6 题</p>
+        </div>
+        <button class="text-btn" id="quizBackBtn">
+          <i data-lucide="arrow-left"></i><span>返回反应库</span>
+        </button>
+      </div>
+      <div class="quiz-card" id="quizCard"></div>
+      <div class="quiz-result hidden" id="quizResult"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true">
+    <article class="detail-panel">
+      <button class="icon-btn close-btn" id="closeDetail" aria-label="关闭">
+        <i data-lucide="x"></i>
+      </button>
+      <div id="detailContent"></div>
+    </article>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="app.js"></script>
+</body>
+</html>
